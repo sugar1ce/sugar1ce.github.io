@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="ch_zn">
+<head>
+    <meta charset="utf-8" />
+    <title>“人和人之间永远无法互相理解” | Animation</title>
+    <meta name="author" content="1cesugar" />
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <link rel="icon" href="/images/avatar1.jpg" />
+    <link rel="preconnect" href="https://s4.zstatic.net" />
+<script src="https://s4.zstatic.net/ajax/libs/vue/3.3.7/vue.global.prod.min.js"></script>
+<link rel="stylesheet" href="https://s4.zstatic.net/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.cn" />
+<link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin />
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.cn/css2?family=Fira+Code:wght@400;500;600;700&family=Lexend:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;800;900&display=swap"
+/>
+<script> const mixins = {}; </script>
+
+<script src="https://polyfill.alicdn.com/v3/polyfill.min.js?features=default"></script>
+
+
+<script src="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://s4.zstatic.net/ajax/libs/highlightjs-line-numbers.js/2.8.0/highlightjs-line-numbers.min.js"></script>
+<link
+    rel="stylesheet"
+    href="https://s4.zstatic.net/ajax/libs/highlight.js/11.9.0/styles/github.min.css"
+/>
+<script src="/js/lib/highlight.js"></script>
+
+
+
+<script src="/js/lib/preview.js"></script>
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" href="/css/main.css" />
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body>
+    <div id="layout">
+        <transition name="fade">
+            <div id="loading" v-show="loading">
+                <div id="loading-circle">
+                    <h2>LOADING</h2>
+                    <p>加载过慢请开启缓存 浏览器默认开启</p>
+                    <img src="/images/loading.gif" />
+                </div>
+            </div>
+        </transition>
+        <div id="menu" :class="{ hidden: hiddenMenu, 'menu-color': menuColor}">
+    <nav id="desktop-menu">
+        <a class="title" href="/">
+            <span>ANIMATION</span>
+        </a>
+        
+        <a href="/">
+            <i class="fa-solid fa-house fa-fw"></i>
+            <span>&ensp;Home</span>
+        </a>
+        
+        <a href="/about">
+            <i class="fa-solid fa-id-card fa-fw"></i>
+            <span>&ensp;About</span>
+        </a>
+        
+        <a href="/archives">
+            <i class="fa-solid fa-box-archive fa-fw"></i>
+            <span>&ensp;Archives</span>
+        </a>
+        
+        <a href="/categories">
+            <i class="fa-solid fa-bookmark fa-fw"></i>
+            <span>&ensp;Categories</span>
+        </a>
+        
+        <a href="/tags">
+            <i class="fa-solid fa-tags fa-fw"></i>
+            <span>&ensp;Tags</span>
+        </a>
+        
+    </nav>
+    <nav id="mobile-menu">
+        <div class="title" @click="showMenuItems = !showMenuItems">
+            <i class="fa-solid fa-bars fa-fw"></i>
+            <span>&emsp;ANIMATION</span>
+        </div>
+        <transition name="slide">
+            <div class="items" v-show="showMenuItems">
+                
+                <a href="/">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-house fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Home</div>
+                    </div>
+                </a>
+                
+                <a href="/about">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-id-card fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">About</div>
+                    </div>
+                </a>
+                
+                <a href="/archives">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-box-archive fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Archives</div>
+                    </div>
+                </a>
+                
+                <a href="/categories">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-bookmark fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Categories</div>
+                    </div>
+                </a>
+                
+                <a href="/tags">
+                    <div class="item">
+                        <div style="min-width: 20px; max-width: 50px; width: 10%">
+                            <i class="fa-solid fa-tags fa-fw"></i>
+                        </div>
+                        <div style="min-width: 100px; max-width: 150%; width: 20%">Tags</div>
+                    </div>
+                </a>
+                
+            </div>
+        </transition>
+    </nav>
+</div>
+<transition name="fade">
+    <div id="menu-curtain" @click="showMenuItems = !showMenuItems" v-show="showMenuItems"></div>
+</transition>
+
+        <div id="main" :class="loading ? 'into-enter-from': 'into-enter-active'">
+            <div class="article">
+    <div>
+        <h1>“人和人之间永远无法互相理解”</h1>
+    </div>
+    <div class="info">
+        <span class="date">
+            <span class="icon">
+                <i class="fa-solid fa-calendar fa-fw"></i>
+            </span>
+            2026/12/6
+        </span>
+        
+        <span class="category">
+            <a href="/categories/animate/">
+                <span class="icon">
+                    <i class="fa-solid fa-bookmark fa-fw"></i>
+                </span>
+                animate
+            </a>
+        </span>
+        
+        
+        <span class="tags">
+            <span class="icon">
+                <i class="fa-solid fa-tags fa-fw"></i>
+            </span>
+            
+            
+            <span class="tag">
+                
+                <a href="/tags/animate/" style="color: #ff7d73">
+                    animate
+                </a>
+            </span>
+            
+            <span class="tag">
+                
+                <a href="/tags/%E5%BC%82%E5%9B%BD%E6%97%A5%E8%AE%B0/" style="color: #03a9f4">
+                    异国日记
+                </a>
+            </span>
+            
+        </span>
+        
+    </div>
+    
+    <div class="content" v-pre>
+        <p>如果要为这部《异国日记》选一个主题词，我的回答会是**“孤独”**<span id="more"></span><br>这是个关于两个“孤独”的来自“异国”的人相遇、相处以及相互改变的故事。</p>
+<h2 id="“孤独”是个体的孤独"><a href="#“孤独”是个体的孤独" class="headerlink" title="“孤独”是个体的孤独"></a>“孤独”是个体的孤独</h2><p>在交通事故里突然失去双亲的asa，单身独居的小姨小说家makio，对性取向疑惑烦恼的绘米莉，对社会不公愤怒绝望却无能为力的千世，甚至于asa的母亲实里，她们都是孤独的人。这份孤独有的体现在内心情感上，有的体现在社会关系中，主人公们也有着截然不同的反应与行动——asa为了转移内心的孤独转而寻求外部他人的理解；makio避开社交，在写作中享受孤独；实里则是选择跟随他人潮流，选择无视内心的孤独。</p>
+<h2 id="“孤独”是人与人之间的“孤独”"><a href="#“孤独”是人与人之间的“孤独”" class="headerlink" title="“孤独”是人与人之间的“孤独”"></a>“孤独”是人与人之间的“孤独”</h2><p>正如makio所说，“人与人之间永远无法相互理解”，她在与asa相处的一点一滴中也是如此。asa不止一次问makio，自己的母亲到底是怎么想的、自己的母亲到底爱不爱自己、如果是母亲会怎么做，但是仅凭一本留下的日记根本无从探寻实里生前的想法，这是活人与死人之间的“孤独”；在makio的过去，她也无法理解实里为何那么喜欢与自己作对、年纪越来越大的母亲为何会变得神经质与不近人情，这是活人与活人之间的“孤独”。makio告诉asa，无法理解是正常的、孤独是正常的，在asa的眼中，makio仿佛就是一个“异国的女王”，asa无法理解makio的生活态度，makio无法理解asa失去双亲后的孤独与迷茫，这亦是一份人与人之间的“孤独”。<br>但是《异国日记》在努力告诉我们一件事：<mark>“孤独”并不可怕</mark>。无法理解asa的孤独的makio，会引导makio正视内心的情感，为asa提供一个名为“家”的港湾；无法理解makio的asa也在一点一滴的相处中慢慢尝试理解思考着makio说的一系列令人摸不着头脑的理论与道理，二者的身份在相处中慢慢发生着转变，两人相互之间的影响也越发加深——正如实里在asa身上留下的烙印一般。又像是makio的前男友信吾，信吾在makio的影响下明白了让自己痛苦的规训到底为何物，makio也在与信吾相处的过程中对亲密关系的想法有了心理与生理上的变化。虽然人与人之间无法相互理解，但是人的社会性又在无时无刻不影响着这种“孤独”，即使无法真正完全理解对方，人与人在相处中无意间对彼此的改变也是切实存在的。“孤独”不意味着隔绝、不意味着放弃，在一次次试图理解的交流与直面内心的旅途中，人们同样收获了包容与成长。<br>《异国日记》仿佛讲述的是一个真的发生在某个时空的现实的故事，这种对情感描写的细腻程度、这种对生活的贴近程度，是我从来不曾在以前的番里看到过，我敢断言，也大概率再也无法在以后看的番中体会到的。《异国日记》就是这样一部神奇的作品，在“异国感”中我读出了人情味、在“孤独”中我看见了温暖。</p>
+
+    </div>
+    
+    
+    
+    
+    
+    
+    
+</div>
+
+            <footer id="footer">
+    <div id="footer-wrap">
+        <div>
+            &copy;
+            2022 - 2026 Animation
+            <span id="footer-icon">
+                <i class="fa-solid fa-font-awesome fa-fw"></i>
+            </span>
+            &commat;1cesugar
+        </div>
+        <div>
+            Based on the <a target="_blank" rel="noopener" href="https://hexo.io">Hexo Engine</a> &amp;
+            <a target="_blank" rel="noopener" href="https://github.com/theme-particlex/hexo-theme-particlex">ParticleX Theme</a>
+        </div>
+        
+    </div>
+</footer>
+
+        </div>
+        
+        <transition name="fade">
+            <div id="preview" ref="preview" v-show="previewShow">
+                <img id="preview-content" ref="previewContent" />
+            </div>
+        </transition>
+        
+    </div>
+    <script src="/js/main.js"></script>
+    
+    
+
+
+
+
+    
+</body>
+</html>
